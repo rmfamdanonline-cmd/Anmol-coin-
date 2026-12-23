@@ -1,0 +1,197 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Anmol Coin</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;color:#fff;padding:16px 12px 30px;min-height:100vh;
+background:radial-gradient(circle at 50% 0%,#7c3aed,#2e1065 45%,#12002e)}
+h1{text-align:center;margin:4px 0;font-size:38px;font-style:italic;font-family:Georgia,serif;
+background:linear-gradient(180deg,#fff7ae,#ffd166,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#fde68a;font-weight:bold;margin-bottom:16px}
+.box{max-width:500px;margin:0 auto 14px;background:linear-gradient(180deg,rgba(88,28,135,.8),rgba(30,5,61,.92));
+border:1.5px solid #a855f7;border-radius:20px;padding:16px}
+.box h2{margin:0 0 12px;color:#ffd166;font-size:21px;cursor:pointer}
+.body{display:none}.open{display:block}
+input{width:100%;padding:14px;margin:5px 0;border:1px solid #7c3aed;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;font-size:16px;outline:0}
+input::placeholder{color:#c4b5fd}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-size:17px;font-weight:900;margin-top:9px;cursor:pointer}
+.gold{background:linear-gradient(90deg,#ff8a00,#ffd166);color:#3b0764}
+.green{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff}
+.red{background:linear-gradient(180deg,#f87171,#dc2626);color:#fff}
+.purple{background:linear-gradient(180deg,#a855f7,#7c3aed);color:#fff}
+.blue{background:linear-gradient(180deg,#60a5fa,#2563eb);color:#fff}
+.pink{background:linear-gradient(90deg,#ec4899,#f97316);color:#fff}
+.code{font-size:30px;font-weight:900;text-align:center;background:#fff8e1;color:#111;padding:18px;border-radius:16px;margin-top:10px;border:2px dashed #f59e0b}
+.item{border:1px solid rgba(168,85,247,.6);border-radius:14px;padding:12px;margin-top:10px;background:rgba(0,0,0,.25)}
+.item small{color:#d8b4fe;display:block;margin-top:3px;line-height:1.6}
+.row{display:flex;gap:8px}.row button{flex:1;padding:11px;font-size:15px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:bold;background:#f59e0b;color:#111}
+.ok{background:#22c55e}.no{background:#ef4444;color:#fff}
+#panel{display:none}
+.stats{display:flex;gap:8px}.stats div{flex:1;text-align:center;background:rgba(0,0,0,.3);border-radius:14px;padding:12px 4px;font-size:13px}
+.stats b{font-size:22px;color:#ffd166;display:block}
+</style></head><body>
+
+<h1>👑 Admin Panel</h1>
+<p class="sub">✨ Anmol Coin System ✨</p>
+
+<div class="box" id="loginBox">
+<h2>🔐 Admin Login</h2>
+<input id="pass" type="password" placeholder="Admin Password">
+<button class="gold" onclick="login()">Login Karo</button>
+</div>
+
+<div id="panel">
+<div class="box"><div class="stats">
+<div>👥 User<b id="totalUsers">0</b></div>
+<div>🪙 Kul Coin<b id="totalCoins">0</b></div>
+<div>📋 Request<b id="totalPending">0</b></div>
+<div>🎯 Task<b id="totalClaims">0</b></div>
+</div>
+<button class="blue" onclick="loadAll()">🔄 Refresh Karo</button></div>
+
+<div class="box"><h2 onclick="toggle('bReq')">📋 Coin Istemal Request ▼</h2>
+<div class="body open" id="bReq"><div id="reqList">Load ho rahi hain...</div></div></div>
+
+<div class="box"><h2 onclick="toggle('bClaim')">🎯 Task Pora Karne Walay ▼</h2>
+<div class="body open" id="bClaim"><div id="claimList">Load ho rahe hain...</div></div></div>
+
+<div class="box"><h2 onclick="toggle('bTask')">➕ Naya Task Banao ▼</h2>
+<div class="body open" id="bTask">
+<input id="taskName" placeholder="Task ka naam - maslan WhatsApp Status Lagao">
+<input id="taskCoin" type="number" placeholder="Kitne Coin milenge? 100">
+<input id="taskLink" placeholder="Link - hai to lagao, warna khali choro">
+<button class="pink" onclick="addTask()">🎯 Task Lagao</button>
+</div></div>
+
+<div class="box"><h2 onclick="toggle('bCode')">🎟️ Coin Code Banao ▼</h2>
+<div class="body open" id="bCode">
+<input id="codeCoin" type="number" placeholder="Kitne Coin ka Code? 1000">
+<button class="gold" onclick="makeCode()">Code Banao</button>
+<div class="code" id="newCode">----</div>
+<button class="green" onclick="sendCode()">📲 WhatsApp Par Bhejo</button>
+</div></div>
+
+<div class="box"><h2 onclick="toggle('bGive')">🪙 User Ko Coin / Spin Do ▼</h2>
+<div class="body" id="bGive">
+<input id="giveMobile" placeholder="User ka Mobile Number">
+<input id="giveCoin" type="number" placeholder="Kitne Coin dene hain?">
+<button class="gold" onclick="giveCoin()">🪙 Coin Do</button>
+<input id="giveSpin" type="number" placeholder="Kitni Spin deni hain?">
+<button class="purple" onclick="giveSpin()">🎡 Spin Do</button>
+</div></div>
+
+<div class="box"><h2 onclick="toggle('bUsers')">👥 Saaray User ▼</h2>
+<div class="body open" id="bUsers"><div id="userList">Load ho rahe hain...</div></div></div>
+
+<div class="box">
+<button class="gold" onclick="location.href='app.html'">👛 App Kholo</button>
+<button class="blue" onclick="location.href='index.html'">🛒 Store Kholo</button>
+<button class="red" onclick="location.reload()">Logout</button>
+</div>
+</div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbxdLPRVNw1aDdH8_1X_Mltu0C30bkkWStDunr4j9n_PiyBC89gXElSj6qmMC3v5VSrp/exec";
+const $=id=>document.getElementById(id);
+let PASS="",lastCode="",lastCoin=0;
+
+async function send(data){
+ data.pass=PASS;
+ let r=await fetch(API,{method:"POST",body:JSON.stringify(data)});
+ return await r.json();
+}
+function toggle(id){$(id).classList.toggle("open")}
+function badge(s){return `<span class="badge ${s==="Approve"?"ok":s==="Reject"?"no":""}">${s}</span>`}
+
+async function login(){
+ PASS=$("pass").value;
+ let d=await send({action:"adminRequests"});
+ if(!d.ok) return alert("❌ "+d.msg);
+ $("loginBox").style.display="none"; $("panel").style.display="block";
+ loadAll();
+}
+async function loadAll(){
+ let r=await send({action:"adminRequests"});
+ let c=await send({action:"adminClaims"});
+ let u=await send({action:"adminUsers"});
+
+ if(r.ok){
+  $("totalPending").innerText=r.requests.filter(x=>x.status==="Pending").length;
+  $("reqList").innerHTML=r.requests.length?r.requests.map(x=>
+  `<div class="item"><b>${x.name}</b> ${badge(x.status)}
+  <small>📱 ${x.mobile}<br>🪙 ${x.coin.toLocaleString()} Coin<br>📝 ${x.note}<br>${x.time}</small>
+  ${x.status==="Pending"?`<div class="row">
+  <button class="green" onclick="decide('${x.id}','adminApprove')">✅ Approve</button>
+  <button class="red" onclick="decide('${x.id}','adminReject')">❌ Reject</button></div>`:""}
+  </div>`).join(""):'<p style="color:#d8b4fe">Abhi koi request nahi hai</p>';
+ }
+ if(c.ok){
+  $("totalClaims").innerText=c.claims.filter(x=>x.status==="Pending").length;
+  $("claimList").innerHTML=c.claims.length?c.claims.map(x=>
+  `<div class="item"><b>${x.name}</b> ${badge(x.status)}
+  <small>📱 ${x.mobile}<br>🎯 Task par ${x.coin} Coin<br>${x.time}</small>
+  ${x.status==="Pending"?`<div class="row">
+  <button class="green" onclick="claimDecide('${x.id}','Approve')">✅ Coin Do</button>
+  <button class="red" onclick="claimDecide('${x.id}','Reject')">❌ Reject</button></div>`:""}
+  </div>`).join(""):'<p style="color:#d8b4fe">Abhi kisi ne Task nahi bheja</p>';
+ }
+ if(u.ok){
+  $("totalUsers").innerText=u.users.length;
+  $("totalCoins").innerText=u.users.reduce((s,x)=>s+x.coins,0).toLocaleString();
+  $("userList").innerHTML=u.users.length?u.users.map(x=>
+  `<div class="item"><b>${x.name}</b>
+  <small>📱 ${x.mobile}<br>🪙 ${x.coins.toLocaleString()} Coin &nbsp; 🎡 ${x.spins} Spin</small>
+  <button class="purple" onclick="pickUser('${x.mobile}')">Is User Ko Coin / Spin Do</button>
+  </div>`).join(""):'<p style="color:#d8b4fe">Abhi koi user nahi hai</p>';
+ }
+}
+function pickUser(mobile){
+ $("giveMobile").value=mobile;
+ $("bGive").classList.add("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+ alert("Number lag gaya hai, ab Coin ya Spin likh kar Do dabao");
+}
+async function decide(id,action){
+ if(!confirm(action==="adminApprove"?"Approve kar dun? User ke Coin kat jayenge":"Reject kar dun?")) return;
+ let d=await send({action:action,id:id});
+ if(!d.ok) return alert("❌ "+d.msg);
+ alert("✅ Ho gaya"); loadAll();
+}
+async function claimDecide(id,decide){
+ if(!confirm(decide==="Approve"?"Screenshot dekh liya hai? Coin de dun?":"Reject kar dun?")) return;
+ let d=await send({action:"adminClaimDecide",id:id,decide:decide});
+ if(!d.ok) return alert("❌ "+d.msg);
+ alert("✅ Ho gaya"); loadAll();
+}
+async function addTask(){
+ if(!$("taskName").value.trim() || !$("taskCoin").value) return alert("Task ka naam aur Coin likho");
+ let d=await send({action:"adminAddTask",name:$("taskName").value.trim(),
+   coin:+$("taskCoin").value,link:$("taskLink").value.trim()});
+ if(!d.ok) return alert("❌ "+d.msg);
+ alert("✅ Task lag gaya, ab App me nazar aayega");
+ $("taskName").value=""; $("taskCoin").value=""; $("taskLink").value="";
+}
+async function makeCode(){
+ lastCoin=+$("codeCoin").value;
+ if(!lastCoin) return alert("Coin likho");
+ let d=await send({action:"adminMakeCode",coin:lastCoin});
+ if(!d.ok) return alert("❌ "+d.msg);
+ lastCode=d.code; $("newCode").innerText=lastCode;
+}
+function sendCode(){
+ if(!lastCode) return alert("Pehle Code banao");
+ window.open("https://wa.me/?text="+encodeURIComponent(
+ "Salaam! 🎉 Tumharay "+lastCoin.toLocaleString()+" Coin tayyar hain\nApp me ye Code lagao: "+lastCode));
+}
+async function giveCoin(){
+ let d=await send({action:"adminGiveCoin",mobile:$("giveMobile").value.trim(),coin:+$("giveCoin").value});
+ if(!d.ok) return alert("❌ "+d.msg);
+ alert("✅ Coin de diye"); loadAll();
+}
+async function giveSpin(){
+ let d=await send({action:"adminGiveSpin",mobile:$("giveMobile").value.trim(),spins:+$("giveSpin").value});
+ if(!d.ok) return alert("❌ "+d.msg);
+ alert("✅ Spin de di"); loadAll();
+}
+</script></body></html>
