@@ -3,16 +3,12 @@
 <title>Anmol Coin App</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;color:#fff;padding:16px 12px 90px;min-height:100vh;
-background:radial-gradient(circle at 50% 0%,#7c3aed,#2e1065 45%,#12002e)}
-h1{text-align:center;margin:4px 0;font-size:40px;font-style:italic;font-family:Georgia,serif;
-background:linear-gradient(180deg,#fff7ae,#ffd166,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
+body{margin:0;color:#fff;padding:16px 12px 90px;min-height:100vh;background:radial-gradient(circle at 50% 0%,#7c3aed,#2e1065 45%,#12002e)}
+h1{text-align:center;margin:4px 0;font-size:40px;font-style:italic;font-family:Georgia,serif;background:linear-gradient(180deg,#fff7ae,#ffd166,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{text-align:center;color:#fde68a;font-weight:bold;margin-bottom:16px}
-.box{max-width:480px;margin:0 auto 14px;background:linear-gradient(180deg,rgba(88,28,135,.8),rgba(30,5,61,.92));
-border:1.5px solid #a855f7;border-radius:20px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.box{max-width:480px;margin:0 auto 14px;background:linear-gradient(180deg,rgba(88,28,135,.8),rgba(30,5,61,.92));border:1.5px solid #a855f7;border-radius:20px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .box h3{margin:0 0 12px;color:#ffd166;font-size:21px}
-.wallet{max-width:480px;margin:0 auto 14px;border-radius:22px;padding:20px;color:#fff;
-background:linear-gradient(135deg,#ff8a00,#ec4899 55%,#7c3aed);box-shadow:0 12px 35px rgba(236,72,153,.45)}
+.wallet{max-width:480px;margin:0 auto 14px;border-radius:22px;padding:20px;color:#fff;background:linear-gradient(135deg,#ff8a00,#ec4899 55%,#7c3aed);box-shadow:0 12px 35px rgba(236,72,153,.45)}
 .wallet small{opacity:.9;font-weight:bold}
 .coins{font-size:44px;font-weight:900;line-height:1.1}
 .row2{display:flex;justify-content:space-between;margin-top:12px;font-weight:bold}
@@ -24,19 +20,13 @@ button{width:100%;padding:15px;border:0;border-radius:14px;font-size:17px;font-w
 .purple{background:linear-gradient(180deg,#a855f7,#7c3aed);color:#fff}
 .blue{background:linear-gradient(180deg,#60a5fa,#2563eb);color:#fff}
 .pink{background:linear-gradient(90deg,#ec4899,#f97316);color:#fff}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;
-border:1px solid rgba(168,85,247,.6);border-radius:14px;padding:12px;margin-top:10px;background:rgba(0,0,0,.25)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(168,85,247,.6);border-radius:14px;padding:12px;margin-top:10px;background:rgba(0,0,0,.25)}
 .item small{color:#d8b4fe;display:block;margin-top:3px}
 .plus{color:#4ade80;font-weight:900}.minus{color:#f87171;font-weight:900}
-.wheel{width:230px;height:230px;margin:10px auto;border-radius:50%;position:relative;
-border:10px solid #ffd166;box-shadow:0 0 35px rgba(255,209,102,.6);
-background:conic-gradient(#f43f5e 0 36deg,#f59e0b 36deg 72deg,#22c55e 72deg 108deg,#06b6d4 108deg 144deg,#8b5cf6 144deg 180deg,#ec4899 180deg 216deg,#eab308 216deg 252deg,#3b82f6 252deg 288deg,#f97316 288deg 324deg,#14b8a6 324deg 360deg);
-transition:transform 4s cubic-bezier(.15,.9,.25,1)}
-.center{position:absolute;inset:78px;background:#fff;color:#7c2d12;border-radius:50%;
-display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;text-align:center}
+.wheel{width:230px;height:230px;margin:10px auto;border-radius:50%;position:relative;border:10px solid #ffd166;box-shadow:0 0 35px rgba(255,209,102,.6);background:conic-gradient(#f43f5e 0 36deg,#f59e0b 36deg 72deg,#22c55e 72deg 108deg,#06b6d4 108deg 144deg,#8b5cf6 144deg 180deg,#ec4899 180deg 216deg,#eab308 216deg 252deg,#3b82f6 252deg 288deg,#f97316 288deg 324deg,#14b8a6 324deg 360deg);transition:transform 4s cubic-bezier(.15,.9,.25,1)}
+.center{position:absolute;inset:78px;background:#fff;color:#7c2d12;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;text-align:center}
 #result{text-align:center;font-size:24px;font-weight:900;color:#ffd166;min-height:34px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(18,0,46,.96);border-top:1px solid #7c3aed;
-display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;font-weight:bold}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(18,0,46,.96);border-top:1px solid #7c3aed;display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;font-weight:bold}
 .nav a{color:#fff;text-decoration:none;text-align:center}
 #app{display:none}
 .badge{display:inline-block;background:rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;font-size:13px}
@@ -46,13 +36,12 @@ display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;font-w
 <p class="sub">✨ Coin Kamao, Store Me Istemal Karo ✨</p>
 
 <div class="box" id="loginBox">
-<h3>👤 Account Banao / Login Karo</h3>
-<input id="name" placeholder="Tumhara Naam - sirf naya account">
-<input id="mobile" placeholder="Mobile Number">
-<input id="pin" type="password" placeholder="4 number ka PIN">
-<input id="ref" placeholder="Dost ka Code - hai to likho, 200 Coin milenge">
-<button class="gold" onclick="auth('register')">🎁 Naya Account - 100 Coin Free</button>
-<button class="purple" onclick="auth('login')">Login Karo</button>
+<h3>👤 Login Karo</h3>
+<input id="name" placeholder="Tumhara Naam">
+<input id="mobile" type="tel" placeholder="Mobile Number">
+<input id="pin" type="password" placeholder="Password">
+<button class="gold" id="loginBtn" onclick="authOne()">✅ Login Karo - 100 Coin Free</button>
+<p style="color:#d8b4fe;text-align:center">Pehli dafa hai to isi button se account ban jayega</p>
 </div>
 
 <div id="app">
@@ -63,62 +52,41 @@ display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;font-w
 <div class="row2"><span>🎡 Spin: <span id="spins">0</span></span><span>🔥 Streak: <span id="streak">0</span> Din</span></div>
 </div>
 
-<div class="box">
-<h3>🎁 Roz Ka Bonus</h3>
+<div class="box"><h3>🎁 Roz Ka Bonus</h3>
 <p style="color:#d8b4fe">Roz aao, Bonus barhta jayega aur 3 Spin bhi milengi</p>
-<button class="pink" onclick="daily()">🎁 Aaj Ka Bonus Lo</button>
-</div>
+<button class="pink" onclick="daily()">🎁 Aaj Ka Bonus Lo</button></div>
 
-<div class="box">
-<h3>🎡 Lucky Spin</h3>
+<div class="box"><h3>🎡 Lucky Spin</h3>
 <div class="wheel" id="wheel"><div class="center">SPIN<br>🪙</div></div>
 <div id="result"></div>
-<button class="gold" onclick="spin()">🎡 Spin Karo</button>
-</div>
+<button class="gold" onclick="spin()">🎡 Spin Karo</button></div>
 
-<div class="box">
-<h3>👥 Dost Ko Bulao, 200 Coin Lo</h3>
+<div class="box"><h3>👥 Dost Ko Bulao, 200 Coin Lo</h3>
 <p style="color:#d8b4fe">Tumhara Code: <b id="refCode" style="color:#ffd166;font-size:20px">----</b></p>
-<button class="green" onclick="invite()">📲 WhatsApp Par Dost Ko Bhejo</button>
-</div>
+<button class="green" onclick="invite()">📲 WhatsApp Par Dost Ko Bhejo</button></div>
 
-<div class="box">
-<h3>🎯 Task Karo, Coin Lo</h3>
-<div id="taskList">Load ho rahe hain...</div>
-</div>
+<div class="box"><h3>🎯 Task Karo, Coin Lo</h3><div id="taskList">Load ho rahe hain...</div></div>
+<div class="box"><h3>🏆 Sab Se Zyada Coin Walay</h3><div id="board">Load ho raha hai...</div></div>
 
-<div class="box">
-<h3>🏆 Sab Se Zyada Coin Walay</h3>
-<div id="board">Load ho raha hai...</div>
-</div>
-
-<div class="box">
-<h3>🎟️ Coin Code Lagao</h3>
+<div class="box"><h3>🎟️ Coin Code Lagao</h3>
 <input id="code" placeholder="ANMOL-XXXXXX">
-<button class="gold" onclick="useCode()">Code Lagao</button>
-</div>
+<button class="gold" onclick="useCode()">Code Lagao</button></div>
 
-<div class="box">
-<h3>🛒 Coin Istemal Karo</h3>
+<div class="box"><h3>🛒 Coin Istemal Karo</h3>
 <p style="color:#d8b4fe">1,000 Coin se Store par discount ke liye request bhejo. Admin Approve karega to Coin kat jayenge.</p>
 <input id="redeemCoin" type="number" placeholder="Kitne Coin istemal karne hain?">
 <input id="redeemNote" placeholder="Kis cheez ke liye? Maslan Desi Ghee">
-<button class="pink" onclick="redeem()">Request Bhejo</button>
-<button class="blue" onclick="location.href='index.html'">🛒 Store Kholo</button>
-</div>
+<button class="pink" onclick="redeem()">Request Bhejo</button></div>
 
-<div class="box">
-<h3>📜 Coin History</h3>
+<div class="box"><h3>📜 Coin History</h3>
 <div id="history"></div>
 <button class="purple" onclick="refresh()">🔄 Refresh Karo</button>
-<button class="blue" onclick="logout()">Logout</button>
-</div>
+<button class="blue" onclick="logout()">Logout</button></div>
 </div>
 
 <div class="nav">
-<a href="index.html">🏠<br>Store</a>
-<a href="app.html">👛<br>Wallet</a>
-<a href="app.html">🎡<br>Spin</a>
+<a href="index.html">👛<br>Wallet</a>
+<a href="index.html">🎡<br>Spin</a>
 <a href="https://wa.me/923047205171">💬<br>Madad</a>
 </div>
 
@@ -126,94 +94,50 @@ display:flex;justify-content:space-around;padding:10px 4px;font-size:13px;font-w
 const API="https://script.google.com/macros/s/AKfycbxdLPRVNw1aDdH8_1X_Mltu0C30bkkWStDunr4j9n_PiyBC89gXElSj6qmMC3v5VSrp/exec";
 const $=id=>document.getElementById(id);
 let rotation=0;
+async function send(data){let r=await fetch(API,{method:"POST",body:JSON.stringify(data)});return await r.json();}
+function loginData(){return JSON.parse(localStorage.getItem("anmolLogin")||"null");}
 
-async function send(data){
- let r=await fetch(API,{method:"POST",body:JSON.stringify(data)});
- return await r.json();
-}
-function loginData(){ return JSON.parse(localStorage.getItem("anmolLogin")||"null"); }
-
-async function auth(action){
- let mobile=$("mobile").value.trim(), pin=$("pin").value.trim();
- if(!mobile||!pin) return alert("Mobile aur PIN likho");
- if(action==="register" && !$("name").value.trim()) return alert("Naam bhi likho");
- let d=await send({action:action,name:$("name").value.trim(),mobile:mobile,pin:pin,ref:$("ref").value.trim()});
- if(!d.ok) return alert("❌ "+d.msg);
- localStorage.setItem("anmolLogin",JSON.stringify({mobile:mobile,pin:pin}));
- show(d);
- alert(action==="register"?"🎉 Account ban gaya, 100 Coin mil gaye":"✅ Login ho gaya");
+async function authOne(){
+ let name=$("name").value.trim(),mobile=$("mobile").value.trim(),pin=$("pin").value.trim();
+ if(!name||!mobile||!pin) return alert("Naam, Mobile Number aur Password, teeno likho");
+ $("loginBtn").innerText="⏳ Ruko...";$("loginBtn").disabled=true;
+ try{
+  let d=await send({action:"login",mobile:mobile,pin:pin});
+  let naya=false;
+  if(!d.ok){
+   let ref=new URLSearchParams(location.search).get("ref")||"";
+   d=await send({action:"register",name:name,mobile:mobile,pin:pin,ref:ref});
+   naya=true;
+  }
+  if(!d.ok) return alert("❌ Password galat hai, sahi Password likho");
+  localStorage.setItem("anmolLogin",JSON.stringify({name:name,mobile:mobile,pin:pin}));
+  show(d);
+  alert(naya?"🎉 Account ban gaya, 100 Coin mil gaye":"✅ Login ho gaya");
+ }catch(e){alert("❌ Internet check karo, phir try karo");}
+ finally{$("loginBtn").innerText="✅ Login Karo - 100 Coin Free";$("loginBtn").disabled=false;}
 }
 function show(d){
  let u=d.user;
- $("loginBox").style.display="none"; $("app").style.display="block";
- $("coins").innerText=u.coins.toLocaleString();
- $("spins").innerText=u.spins;
- $("streak").innerText=u.streak;
- $("wname").innerText="👤 "+u.name;
- $("refCode").innerText=u.refCode;
+ $("loginBox").style.display="none";$("app").style.display="block";
+ $("coins").innerText=u.coins.toLocaleString();$("spins").innerText=u.spins;
+ $("streak").innerText=u.streak;$("wname").innerText="👤 "+u.name;$("refCode").innerText=u.refCode;
  $("level").innerText=u.coins>=50000?"💎 Diamond":u.coins>=10000?"🥇 Gold":u.coins>=1000?"🥈 Silver":"🥉 Bronze";
- $("history").innerHTML=d.history.length?d.history.map(x=>
- `<div class="item"><div><b>${x.text}</b><small>${x.time}</small></div>
- <span class="${x.coin>=0?"plus":"minus"}">${x.coin>=0?"+":""}${x.coin} 🪙</span></div>`).join("")
- :'<p style="color:#d8b4fe">Abhi koi History nahi hai</p>';
- $("taskList").innerHTML=d.tasks.length?d.tasks.map(x=>
- `<div class="item"><div><b>🎯 ${x.name}</b><small>+${x.coin} Coin</small></div>
- <button class="gold" style="width:auto;padding:10px 16px;margin:0" onclick="doTask('${x.id}','${x.link}')">Karo</button></div>`).join("")
- :'<p style="color:#d8b4fe">Abhi koi Task nahi hai</p>';
- $("board").innerHTML=d.leaderboard.map((x,i)=>
- `<div class="item"><b>${i==0?"🥇":i==1?"🥈":i==2?"🥉":(i+1)+"."} ${x.name}</b>
- <span class="plus">${x.coins.toLocaleString()} 🪙</span></div>`).join("");
+ $("history").innerHTML=d.history.length?d.history.map(x=>`<div class="item"><div><b>${x.text}</b><small>${x.time}</small></div><span class="${x.coin>=0?"plus":"minus"}">${x.coin>=0?"+":""}${x.coin} 🪙</span></div>`).join(""):'<p style="color:#d8b4fe">Abhi koi History nahi hai</p>';
+ $("taskList").innerHTML=d.tasks.length?d.tasks.map(x=>`<div class="item"><div><b>🎯 ${x.name}</b><small>+${x.coin} Coin</small></div><button class="gold" style="width:auto;padding:10px 16px;margin:0" onclick="doTask('${x.id}','${x.link}')">Karo</button></div>`).join(""):'<p style="color:#d8b4fe">Abhi koi Task nahi hai</p>';
+ $("board").innerHTML=d.leaderboard.map((x,i)=>`<div class="item"><b>${i==0?"🥇":i==1?"🥈":i==2?"🥉":(i+1)+"."} ${x.name}</b><span class="plus">${x.coins.toLocaleString()} 🪙</span></div>`).join("");
 }
 async function refresh(){
- let l=loginData(); if(!l) return;
+ let l=loginData();if(!l)return;
+ $("loginBtn").innerText="⏳ Login ho raha hai...";
  let d=await send({action:"login",mobile:l.mobile,pin:l.pin});
- if(d.ok) show(d);
+ if(d.ok)show(d);else $("loginBtn").innerText="✅ Login Karo - 100 Coin Free";
 }
-async function daily(){
- let l=loginData();
- let d=await send({action:"daily",mobile:l.mobile,pin:l.pin});
- if(!d.ok) return alert("❌ "+d.msg);
- show(d); alert("🎉 "+d.bonus+" Coin aur 3 Spin mil gayi");
-}
-async function spin(){
- let l=loginData();
- let d=await send({action:"spin",mobile:l.mobile,pin:l.pin});
- if(!d.ok) return alert("❌ "+d.msg);
- rotation+=1440+Math.floor(Math.random()*360);
- $("wheel").style.transform="rotate("+rotation+"deg)";
- $("result").innerText="Ghoom raha hai...";
- setTimeout(()=>{ show(d);
-   $("result").innerText=d.prize>0?"🎉 "+d.prize+" Coin Jeet Gaye!":"😢 Khali Nikla, Phir Try Karo";
- },4100);
-}
-function invite(){
- window.open("https://wa.me/?text="+encodeURIComponent(
- "Salaam! 🎉 Anmol Coin App par account banao, 100 Coin free milenge.\nAccount banate waqt Dost walay khane me ye Code likhna: "+$("refCode").innerText+"\nPhir dono ko 200 Coin aur milenge!"));
-}
-async function doTask(id,link){
- if(link) window.open(link,"_blank");
- if(!confirm("Task pora kar liya? OK dabao, phir screenshot WhatsApp par bhejna hoga")) return;
- let l=loginData();
- let d=await send({action:"claimTask",mobile:l.mobile,pin:l.pin,taskId:id});
- if(!d.ok) return alert("❌ "+d.msg);
- alert("✅ "+d.msg);
- window.open("https://wa.me/923047205171?text="+encodeURIComponent("Salaam, main ne Task pora kar liya hai, screenshot bhej raha hun"));
-}
-async function useCode(){
- let l=loginData();
- let d=await send({action:"code",mobile:l.mobile,pin:l.pin,code:$("code").value.trim()});
- if(!d.ok) return alert("❌ "+d.msg);
- show(d); alert("🎉 "+d.coin+" Coin mil gaye");
-}
-async function redeem(){
- let l=loginData();
- let d=await send({action:"redeem",mobile:l.mobile,pin:l.pin,
-   coin:+$("redeemCoin").value,note:$("redeemNote").value.trim()});
- if(!d.ok) return alert("❌ "+d.msg);
- alert("✅ "+d.msg);
- window.open("https://wa.me/923047205171?text="+encodeURIComponent(
- "Salaam, main ne "+$("redeemCoin").value+" Coin istemal ki request bheji hai"));
-}
-function logout(){ localStorage.removeItem("anmolLogin"); location.reload(); }
+async function daily(){let l=loginData();let d=await send({action:"daily",mobile:l.mobile,pin:l.pin});if(!d.ok)return alert("❌ "+d.msg);show(d);alert("🎉 "+d.bonus+" Coin aur 3 Spin mil gayi");}
+async function spin(){let l=loginData();let d=await send({action:"spin",mobile:l.mobile,pin:l.pin});if(!d.ok)return alert("❌ "+d.msg);rotation+=1440+Math.floor(Math.random()*360);$("wheel").style.transform="rotate("+rotation+"deg)";$("result").innerText="Ghoom raha hai...";setTimeout(()=>{show(d);$("result").innerText=d.prize>0?"🎉 "+d.prize+" Coin Jeet Gaye!":"😢 Khali Nikla, Phir Try Karo";},4100);}
+function invite(){window.open("https://wa.me/?text="+encodeURIComponent("Salaam! 🎉 Anmol Coin App par account banao, 100 Coin free milenge:\n"+location.origin+location.pathname+"?ref="+$("refCode").innerText));}
+async function doTask(id,link){if(link)window.open(link,"_blank");if(!confirm("Task pora kar liya? OK dabao, phir screenshot WhatsApp par bhejna hoga"))return;let l=loginData();let d=await send({action:"claimTask",mobile:l.mobile,pin:l.pin,taskId:id});if(!d.ok)return alert("❌ "+d.msg);alert("✅ "+d.msg);window.open("https://wa.me/923047205171?text="+encodeURIComponent("Salaam, main ne Task pora kar liya hai, screenshot bhej raha hun"));}
+async function useCode(){let l=loginData();let d=await send({action:"code",mobile:l.mobile,pin:l.pin,code:$("code").value.trim()});if(!d.ok)return alert("❌ "+d.msg);show(d);alert("🎉 "+d.coin+" Coin mil gaye");}
+async function redeem(){let l=loginData();let d=await send({action:"redeem",mobile:l.mobile,pin:l.pin,coin:+$("redeemCoin").value,note:$("redeemNote").value.trim()});if(!d.ok)return alert("❌ "+d.msg);alert("✅ "+d.msg);window.open("https://wa.me/923047205171?text="+encodeURIComponent("Salaam, main ne "+$("redeemCoin").value+" Coin istemal ki request bheji hai"));}
+function logout(){localStorage.removeItem("anmolLogin");location.reload();}
 refresh();
 </script></body></html>
